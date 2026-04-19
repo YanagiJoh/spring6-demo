@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="teacherone" class="com.spring6.iocxml.dimap.Teacher">
+        <property name="teacherId" value="100"></property>
+        <property name="teacherName" value="David"></property>
+    </bean>
+    <bean id="teachertwo" class="com.spring6.iocxml.dimap.Teacher">
+        <property name="teacherId" value="200"></property>
+        <property name="teacherName" value="Tom"></property>
+    </bean>
+    <bean id="student" class="com.spring6.iocxml.dimap.Student">
+        <property name="sid" value="2000"></property>
+        <property name="sname" value="Yang"></property>
+        <property name="teacherMap">
+            <map>
+                <entry>
+                    <key>
+                        <value>10010</value>
+                    </key>
+                    <ref bean="teacherone"></ref>
+                </entry>
+                <entry>
+                    <key>
+                        <value>10086</value>
+                    </key>
+                    <ref bean="teachertwo"></ref>
+                </entry>
+            </map>
+        </property>
+    </bean>
+</beans>
